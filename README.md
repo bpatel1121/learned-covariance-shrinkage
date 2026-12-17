@@ -2,7 +2,15 @@
 
 A small neural network learns how to clean the eigenvalues of a stock covariance matrix, trained end to end on the **realized out-of-sample risk of the minimum-variance portfolio**. On 109 S&P 500 stocks it beats Ledoit–Wolf (2020) nonlinear shrinkage, the standard method, out of sample.
 
-*STAT 243 final project, UC Berkeley, Fall 2026.* Full write-up: [`report/report.pdf`](report/report.pdf) · slides: [`slides/slides.pdf`](slides/slides.pdf)
+Full write-up: [`report/report.pdf`](report/report.pdf) · slides: [`slides/slides.pdf`](slides/slides.pdf)
+
+**Highlights**
+- **2.0% lower out-of-sample portfolio volatility** than Ledoit–Wolf (2020) nonlinear shrinkage on 2020–2026 data, with lower risk in 82% of monthly rebalances.
+- **End-to-end training on the decision objective:** the loss is next month's realized portfolio variance, written in closed form in the eigenvalues, so no gradient passes through an eigendecomposition or matrix inverse.
+- **Strict walk-forward evaluation:** train 2006–2016, tune 2017–2019, test once on 2020–2026; 95% block-bootstrap interval on the improvement.
+- **Optimization study:** loss-scaling and momentum experiments explaining why SGD and Adam need learning rates three orders of magnitude apart.
+
+**Stack:** Python, PyTorch, NumPy, pandas, scikit-learn, matplotlib, LaTeX
 
 ## Results
 

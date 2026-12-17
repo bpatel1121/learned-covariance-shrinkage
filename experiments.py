@@ -1,4 +1,4 @@
-"""Runs the STAT 243 experiments. Usage: python experiments.py [name ...]
+"""Runs every experiment. Usage: python experiments.py [name ...]
 Names: optim arch init features precision qsweep final curves scale momentum same (default: all). Writes results/<name>.csv.
 Model selection uses the validation period (2017-2019) only; the test period (2020+) is touched only in `final`."""
 import sys, time, itertools, numpy as np, pandas as pd, torch
