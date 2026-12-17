@@ -27,10 +27,4 @@ The last question is the one that surprised me. Usually, width, depth and initia
 ## 7. Takeaways (0:20)
 
 In conclusion, a tiny net trained on what you actually care about beats the standard estimator. The learning rate is what matters for training, not the optimizer. And for a simple target like this, size and initialization don’t matter at all. The main limitations are no trading costs and only today’s surviving stocks. Thanks!
-## If Reece or the professor would ask
 
-- **Isn’t 2% tiny?** Ledoit–Wolf is already close to optimal in theory, so beating it at all is hard. It wins about 4 months out of 5.
-- **Could it be overfitting?** I tuned on 2017 to 2019 and only touched the test years once at the end.
-- **Why does SGD need such a big learning rate?** The loss is a small number, so the gradients are small. Scaling the loss moves SGD’s best rate and not Adam’s.
-- **Why don’t size and init matter?** The net just learns one smooth curve, eigenvalue in, better eigenvalue out, so every network finds the same one.
-- **How can you beat a theoretical baseline?** Ledoit–Wolf is optimal under its assumptions, like stocks behaving the same month to month. Real markets don’t, and my net learns from what actually happened, so it picks up some of what the theory misses. That’s also why the gain is only 2%.
