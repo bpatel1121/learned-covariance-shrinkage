@@ -18,11 +18,11 @@ First question: does it work? And the answer is yes. On the test years it has th
 
 ## 5. Question 2: does the optimizer matter? (1:00)
 
-Second question: does the optimizer matter? Each line is a different training method, and the x-axis is the learning rate, which is basically how big a step it takes each update. Adam does best with small steps, around a thousandth. SGD needs steps near 1, way bigger than anything we used in class. My guess was that the loss is just a small number, so its gradients are small too. To test it I multiplied the loss by 100 and by a hundredth: SGD’s best step size moved by exactly that factor, and Adam’s didn’t move at all. So the big step size was just about units. Once tuned, every method lands in the same place.
+Second question: does the optimizer matter? Each line is a different training method, and the x-axis is the learning rate, which is basically how big a step it takes each update. Adam does best with small steps, around a thousandth. SGD needs steps near 1, way bigger than the usual defaults. My guess was that the loss is just a small number, so its gradients are small too. To test it I multiplied the loss by 100 and by a hundredth: SGD’s best step size moved by exactly that factor, and Adam’s didn’t move at all. So the big step size was just about units. Once tuned, every method lands in the same place.
 
 ## 6. Question 3: do size and initialization matter? (1:00)
 
-The last question is the one that surprised me. In class, width, depth and initialization were a big deal, and deep nets can land in different local minima. Here, nothing changed. Nine network sizes, different seeds, zero or random starts, all within a few hundredths of a percent. And it’s not just the same score. I checked whether they learn the same function, and they do: they agree with each other about twice as closely as any of them agrees with Ledoit–Wolf. The way I can explain this is that the net only has to learn a smooth curve from one eigenvalue to a better one, so there’s only one good answer to find, and any reasonable network finds it.
+The last question is the one that surprised me. Usually, width, depth and initialization are a big deal, and deep nets can land in different local minima. Here, nothing changed. Nine network sizes, different seeds, zero or random starts, all within a few hundredths of a percent. And it’s not just the same score. I checked whether they learn the same function, and they do: they agree with each other about twice as closely as any of them agrees with Ledoit–Wolf. The way I can explain this is that the net only has to learn a smooth curve from one eigenvalue to a better one, so there’s only one good answer to find, and any reasonable network finds it.
 
 ## 7. Takeaways (0:20)
 

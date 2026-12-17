@@ -28,7 +28,7 @@
 {\setbeamercolor{background canvas}{bg=navy}
 \begin{frame}[plain]
 \vfill
-{\color{rust!60!white}\footnotesize\bfseries STAT 243 FINAL PROJECT $\cdot$ FALL 2026}\par\vspace{6pt}
+{\color{rust!60!white}\footnotesize\bfseries QUANTITATIVE RESEARCH PROJECT $\cdot$ 2026}\par\vspace{6pt}
 {\color{paper}\Huge\bfseries Learned covariance shrinkage}\par\vspace{10pt}
 {\color{paper!75!steel}\large Teaching a small neural network to clean a stock covariance matrix,\\ trained directly on portfolio risk}\par\vspace{24pt}
 {\color{paper}\bfseries Brij Patel}
@@ -110,12 +110,12 @@ Ledoit--Wolf nonlinear & 9.81\% & 15.94\%\\
 \column{0.36\textwidth}\small
 \begin{itemize}\setlength\itemsep{8pt}
 \item \textbf{Adam:} best near a learning rate of $10^{-3}$
-\item \textbf{SGD:} needs a learning rate near 1, far above class examples
+\item \textbf{SGD:} needs a learning rate near 1, far above typical defaults
 \item \textbf{Scale the loss by $c$:} SGD's best rate moves by $1/c$, Adam's doesn't. It was just units.
 \end{itemize}
 \end{columns}
 \end{frame}
-\note{Second question: does the optimizer matter? Each line is a different training method, and the x-axis is the learning rate, which is basically how big a step it takes each update. Adam does best with small steps, around a thousandth. SGD needs steps near 1, way bigger than anything we used in class. My guess was that the loss is just a small number, so its gradients are small too. To test it I multiplied the loss by 100 and by a hundredth: SGD's best step size moved by exactly that factor, and Adam's didn't move at all. So the big step size was just about units. Once tuned, every method lands in the same place.}
+\note{Second question: does the optimizer matter? Each line is a different training method, and the x-axis is the learning rate, which is basically how big a step it takes each update. Adam does best with small steps, around a thousandth. SGD needs steps near 1, way bigger than the usual defaults. My guess was that the loss is just a small number, so its gradients are small too. To test it I multiplied the loss by 100 and by a hundredth: SGD's best step size moved by exactly that factor, and Adam's didn't move at all. So the big step size was just about units. Once tuned, every method lands in the same place.}
 
 % ---------------------------------------------------------------- 6
 \begin{frame}{\eyebrow{Question 3 $\cdot$ the surprise}Do size and initialization matter? No.}
@@ -137,7 +137,7 @@ Ledoit--Wolf nonlinear & 9.81\% & 15.94\%\\
 \vspace{8pt}
 {\small Why: the net only learns a \textbf{\color{rust}smooth curve from one eigenvalue to a better one}, so any reasonable network finds the same answer.}
 \end{frame}
-\note{The last question is the one that surprised me. In class, width, depth and initialization were a big deal, and deep nets can land in different local minima. Here, nothing changed. Nine network sizes, different seeds, zero or random starts, all within a few hundredths of a percent. And it's not just the same score. I checked whether they learn the same function, and they do: they agree with each other about twice as closely as any of them agrees with Ledoit--Wolf. The way I can explain this is that the net only has to learn a smooth curve from one eigenvalue to a better one, so there's only one good answer to find, and any reasonable network finds it. (Bars: RMS difference in log eigenvalue; 0.10 means about 10\%.)}
+\note{The last question is the one that surprised me. Usually, width, depth and initialization are a big deal, and deep nets can land in different local minima. Here, nothing changed. Nine network sizes, different seeds, zero or random starts, all within a few hundredths of a percent. And it's not just the same score. I checked whether they learn the same function, and they do: they agree with each other about twice as closely as any of them agrees with Ledoit--Wolf. The way I can explain this is that the net only has to learn a smooth curve from one eigenvalue to a better one, so there's only one good answer to find, and any reasonable network finds it. (Bars: RMS difference in log eigenvalue; 0.10 means about 10\%.)}
 
 % ---------------------------------------------------------------- 7
 {\setbeamercolor{background canvas}{bg=navy}\setbeamercolor{normal text}{fg=paper}\setbeamercolor{itemize/enumerate body}{fg=paper}
